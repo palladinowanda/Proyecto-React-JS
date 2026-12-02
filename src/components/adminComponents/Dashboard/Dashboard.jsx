@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { toast } from "react-toastify";
 import "./Dashboard.css";
 import { useAuth } from "../../../context/AuthContext";
 import { deleteProduct, getProducts } from "../../../services/productsService";
@@ -16,6 +17,7 @@ export const Dashboard = () => {
       setProducts(data);
     } catch (error) {
       console.error("Error cargando productos en dashboard:", error);
+      toast.error("Error al cargar el catálogo");
     } finally {
       setLoading(false);
     }
@@ -32,8 +34,9 @@ export const Dashboard = () => {
     try {
       await deleteProduct(id);
       setProducts((prev) => prev.filter((item) => item.id !== id));
+      toast.success(`"${name}" fue eliminado`);
     } catch (error) {
-      alert("No se pudo eliminar el producto.");
+      toast.error("No se pudo eliminar el producto");
     }
   };
 

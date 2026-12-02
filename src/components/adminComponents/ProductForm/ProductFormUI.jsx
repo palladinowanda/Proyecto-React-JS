@@ -21,6 +21,7 @@ export const ProductFormUI = ({
           />
           {errors.name && <p className="error">{errors.name}</p>}
         </div>
+
         <div>
           <label>Precio:</label>
           <input
@@ -35,12 +36,20 @@ export const ProductFormUI = ({
 
         <div>
           <label>Categoría:</label>
-          <input
-            type="text"
+          <select
             name="category"
             value={product.category}
             onChange={onChange}
-          />
+          >
+            <option value="">Seleccioná una categoría...</option>
+            <option value="electronicore">Electronicore</option>
+            <option value="groove metal">Groove Metal</option>
+            <option value="hard rock">Hard Rock</option>
+            <option value="metal alternativo">Metal Alternativo</option>
+            <option value="metalcore">Metalcore</option>
+            <option value="rock alternativo">Rock Alternativo</option>
+            <option value="thrash metal">Thrash Metal</option>
+          </select>
           {errors.category && <p className="error">{errors.category}</p>}
         </div>
 

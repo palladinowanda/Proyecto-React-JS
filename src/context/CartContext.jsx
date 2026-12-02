@@ -1,5 +1,6 @@
 import { createContext, useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 const CartContext = createContext();
 
@@ -29,10 +30,10 @@ export const CartProvider = ({ children }) => {
       return [...prev, { ...item, quantity }];
     });
 
-    alert(
+    toast.success(
       quantity > 1
-        ? `Se agregaron ${quantity} unidades al carrito 🎉`
-        : "Producto agregado al carrito 🎉"
+        ? `Se agregaron ${quantity} unidades al carrito`
+        : "Producto agregado al carrito"
     );
   };
 
@@ -47,7 +48,7 @@ export const CartProvider = ({ children }) => {
 
   const removeItem = (id) => {
     setCart((prev) => prev.filter((element) => element.id !== id));
-    alert("Producto eliminado ✅");
+    toast.info("Producto eliminado del carrito");
   };
 
   const clearCart = () => {
@@ -66,7 +67,7 @@ export const CartProvider = ({ children }) => {
   };
 
   const checkout = () => {
-    alert("Su compra ha sido realizada 🎉");
+    toast.success("¡Su compra ha sido realizada!");
     clearCart();
     navigate("/");
   };

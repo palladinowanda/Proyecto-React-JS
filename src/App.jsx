@@ -11,10 +11,14 @@ import { Login } from "./components/Login/Login";
 import { ProtectedRoute } from "./components/ProtectedRoute/ProtectedRoute";
 import { Dashboard } from "./components/adminComponents/Dashboard/Dashboard";
 import { ProductFormContainerEdit } from "./components/adminComponents/ProductForm/ProductFormContainerEdit";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 function App() {
   return (
     <>
+    <ToastContainer position="bottom-right" autoClose={2500} theme="dark" />
+    
       {/* rutas públicas */}
       <Routes>
         <Route element={<PublicLayout />}>

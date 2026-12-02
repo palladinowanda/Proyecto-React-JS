@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { toast } from "react-toastify";
 import {
   getProductById,
   updateProduct,
@@ -37,7 +38,10 @@ export const ProductFormContainerEdit = () => {
           });
         }
       })
-      .catch((err) => console.error("Error al cargar producto:", err))
+      .catch((err) => {
+        console.error("Error al cargar producto:", err);
+        toast.error("No se pudo cargar el producto");
+      })
       .finally(() => setLoading(false));
   }, [id]);
 
@@ -63,9 +67,10 @@ export const ProductFormContainerEdit = () => {
 
     try {
       await updateProduct(id, productPayload);
+      toast.success("Cambios guardados correctamente");
       navigate("/admin");
     } catch (error) {
-      alert("Ocurrió un error al actualizar el producto.");
+      toast.error("Ocurrió un error al actualizar el producto");
     } finally {
       setSaving(false);
     }

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import { ProductFormUI } from "./ProductFormUI";
 import { validateProduct } from "../../../utils/validateProduct";
 import { uploadImage } from "../../../services/uploadImage";
@@ -24,8 +25,8 @@ export const ProductFormContainer = () => {
   };
 
   const handleFileChange = (e) => {
-    const file = e.target.files[0] || null;
-    setFile(file);
+    const selectedFile = e.target.files[0] || null;
+    setFile(selectedFile);
   };
 
   const handleSubmit = async (e) => {
@@ -38,6 +39,7 @@ export const ProductFormContainer = () => {
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
       setLoading(false);
+      toast.warning("Revisá los campos obligatorios del formulario");
       return;
     }
 
@@ -54,9 +56,11 @@ export const ProductFormContainer = () => {
       setProduct({ name: "", price: "", category: "", description: "" });
       setFile(null);
 
+      toast.success("¡Producto creado exitosamente!");
       navigate(`/admin/products/success/${id}`, { replace: true });
     } catch (error) {
       setErrors({ general: error.message });
+      toast.error(error.message || "Error al crear el producto");
     } finally {
       setLoading(false);
     }
