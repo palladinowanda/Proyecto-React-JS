@@ -1,14 +1,8 @@
 import { createContext, useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-/* -------------------------------------------------------------------------- */
-/*                              CREAMOS CONTEXTO                              */
-/* -------------------------------------------------------------------------- */
 const CartContext = createContext();
 
-/* -------------------------------------------------------------------------- */
-/*                                 CUSTOM HOOK                                */
-/* -------------------------------------------------------------------------- */
 export const useCart = () => {
   const context = useContext(CartContext);
 
@@ -18,60 +12,59 @@ export const useCart = () => {
   return context;
 };
 
-/* -------------------------------------------------------------------------- */
-/*                                  PROVEEDOR                                 */
-/* -------------------------------------------------------------------------- */
 export const CartProvider = ({ children }) => {
   const navigate = useNavigate();
   const [cart, setCart] = useState([]);
 
-  // Verifica si el producto ya existe en el carrito
-  const isInCart = (id) => {
-    return cart.some((element) => element.id === id);
-  };
-
-  // Agrega un producto: si ya existe incrementa su cantidad, si no lo agrega con quantity = 1
-  const addItem = (item) => {
-    if (isInCart(item.id)) {
-      setCart((prev) =>
-        prev.map((element) =>
+  const addItem = (item, quantity = 1) => {
+    setCart((prev) => {
+      const exists = prev.some((element) => element.id === item.id);
+      if (exists) {
+        return prev.map((element) =>
           element.id === item.id
-            ? { ...element, quantity: (element.quantity || 1) + 1 }
+            ? { ...element, quantity: (element.quantity || 1) + quantity }
             : element
-        )
-      );
-      alert("Se agregó otra unidad al carrito 🎉");
-    } else {
-      setCart((prev) => [...prev, { ...item, quantity: 1 }]);
-      alert("Producto agregado al carrito 🎉");
-    }
+        );
+      }
+      return [...prev, { ...item, quantity }];
+    });
+
+    alert(
+      quantity > 1
+        ? `Se agregaron ${quantity} unidades al carrito 🎉`
+        : "Producto agregado al carrito 🎉"
+    );
   };
 
-  // Eliminar un producto completo por ID
+  const updateQuantity = (id, newQuantity) => {
+    if (newQuantity < 1) return;
+    setCart((prev) =>
+      prev.map((element) =>
+        element.id === id ? { ...element, quantity: newQuantity } : element
+      )
+    );
+  };
+
   const removeItem = (id) => {
     setCart((prev) => prev.filter((element) => element.id !== id));
     alert("Producto eliminado ✅");
   };
 
-  // Vaciar carrito
   const clearCart = () => {
     setCart([]);
   };
 
-  // Total de unidades sumando las cantidades de cada producto
   const getTotalItems = () => {
     return cart.reduce((acc, element) => acc + (element.quantity || 1), 0);
   };
 
-  // Total a pagar multiplicando precio por cantidad
   const getCartTotal = () => {
     return cart.reduce(
-      (acc, element) => acc + element.price * (element.quantity || 1),
+      (acc, element) => acc + Number(element.price) * (element.quantity || 1),
       0
     );
   };
 
-  // Checkout
   const checkout = () => {
     alert("Su compra ha sido realizada 🎉");
     clearCart();
@@ -81,6 +74,7 @@ export const CartProvider = ({ children }) => {
   const values = {
     cart,
     addItem,
+    updateQuantity,
     clearCart,
     removeItem,
     getCartTotal,

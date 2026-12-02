@@ -6,11 +6,13 @@ export const CartSummary = () => {
   const total = getCartTotal();
 
   return (
-    <>
-      <p>TOTAL A PAGAR: ${total} </p>
-      <button className="btn bg-success primary" onClick={checkout}>
+    <div className="cart-summary">
+      <p className="cart-total-text">
+        TOTAL A PAGAR: <strong>${total.toLocaleString("es-AR")}</strong>
+      </p>
+      <button className="btn bg-success primary btn-checkout" onClick={checkout}>
         FINALIZAR COMPRA
       </button>
-    </>
+    </div>
   );
 };

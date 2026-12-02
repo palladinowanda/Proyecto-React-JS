@@ -1,0 +1,152 @@
+.product-form-container {
+  max-width: 520px;
+  margin: 2.5rem auto;
+}
+
+.product-form-container > h2 {
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 1.2rem;
+  font-size: 1.5rem;
+  letter-spacing: 0.5px;
+}
+
+.product-form {
+  background-color: #1c1c1e;
+  color: #f4f4f5;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 2.2rem;
+  border-radius: 12px;
+  border: 1px solid #2e2e32;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.product-form h2 {
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+  letter-spacing: 0.5px;
+}
+
+.product-form label {
+  color: #d4d4d8;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  display: block;
+}
+
+.product-form input[type="text"],
+.product-form input[type="number"],
+.product-form textarea,
+.product-form select {
+  width: 100%;
+  background-color: #121214;
+  color: #ffffff;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.product-form input:focus,
+.product-form textarea:focus,
+.product-form select:focus {
+  outline: none;
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+.product-form input[type="file"] {
+  width: 100%;
+  background-color: #121214;
+  color: #a1a1aa;
+  border: 1px dashed #3f3f46;
+  border-radius: 8px;
+  padding: 0.6rem;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.product-form input[type="file"]::file-selector-button {
+  background-color: #27272a;
+  color: #ffffff;
+  border: 1px solid #52525b;
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  margin-right: 0.8rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.product-form input[type="file"]::file-selector-button:hover {
+  background-color: #3f3f46;
+}
+
+/* ---------- BOTONES ---------- */
+
+.form-actions {
+  display: flex;
+  gap: 0.85rem;
+  margin-top: 0.6rem;
+}
+
+.product-form button[type="submit"],
+.btn-submit,
+.btn-cancel {
+  flex: 1;
+  font-weight: 700;
+  font-size: 1rem;
+  font-family: inherit;
+  padding: 0.85rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.1s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-form button[type="submit"],
+.btn-submit {
+  background-color: #dc2626;
+  color: #ffffff;
+  border: 1px solid #ef4444;
+}
+
+.product-form button[type="submit"]:hover:not(:disabled),
+.btn-submit:hover:not(:disabled) {
+  background-color: #b91c1c;
+}
+
+.product-form button[type="submit"]:disabled,
+.btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-cancel {
+  background-color: #27272a;
+  color: #e4e4e7;
+  border: 1px solid #3f3f46;
+}
+
+.btn-cancel:hover {
+  background-color: #323236;
+  border-color: #71717a;
+  color: #ffffff;
+}
+
+.product-form button[type="submit"]:active,
+.btn-submit:active,
+.btn-cancel:active {
+  transform: scale(0.99);
+}

@@ -122,28 +122,25 @@ a {
   gap: 0.8rem;
 }
 
-/* Gris intermedio para el tag superior */
 .hero-tag {
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: #4b5563; /* Gris intermedio visible */
+  color: #4b5563;
 }
 
-/* Título en negro absoluto */
 .hero-title {
   font-size: clamp(2.2rem, 5vw, 3.8rem);
   font-weight: 800;
-  color: #000000; /* Negro */
+  color: #000000;
   margin: 0;
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
-/* Subtítulo en un gris intermedio parejo */
 .hero-subtitle {
   font-size: 1.1rem;
-  color: #4b5563; /* Mismo gris intermedio que no llega a ser negro */
+  color: #4b5563;
   max-width: 600px;
   line-height: 1.5;
   margin: 0;
